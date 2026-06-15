@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+namespace Projeto1_IF.Models;
+
+[Table("tbLancarReceitasDespesas")]
+[Index("IdReceitaDespesa", Name = "IX_tbLancarReceitasDespesas_IdReceitaDespesa")]
+public partial class TbLancarReceitasDespesa
+{
+    [Key]
+    public int IdLancamento { get; set; }
+
+    public int IdReceitaDespesa { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime Data { get; set; }
+
+    [ForeignKey("IdReceitaDespesa")]
+    [InverseProperty("TbLancarReceitasDespesas")]
+    public virtual TbGruposReceitasDespesa IdReceitaDespesaNavigation { get; set; } = null!;
+}
